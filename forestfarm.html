@@ -200,60 +200,38 @@
       line-height: 1.8;
     }
 
-    .test-recruitment {
+    .development-focus {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 24px;
-      align-items: center;
-      margin: 0 0 34px;
-      padding: 26px 28px;
-      overflow: hidden;
-      border: 1px solid rgba(224, 189, 104, 0.4);
-      border-radius: 20px;
-      background:
-        radial-gradient(circle at 90% 16%, rgba(255, 221, 120, 0.2), transparent 14rem),
-        linear-gradient(135deg, rgba(46, 92, 59, 0.96), rgba(17, 44, 30, 0.97));
-      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0 0 48px;
     }
 
-    .test-recruitment .label {
-      margin: 0 0 7px;
+    .development-focus article {
+      min-width: 0;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+
+    .development-focus .label {
+      margin: 0 0 6px;
       color: var(--gold);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.15em;
     }
 
-    .test-recruitment h2 {
+    .development-focus h3 {
       margin: 0;
-      font-size: 24px;
+      font-size: 17px;
     }
 
-    .test-recruitment p {
-      margin: 9px 0 0;
+    .development-focus p:last-child {
+      margin: 8px 0 0;
       color: #d9e7dc;
       font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .test-recruitment a {
-      display: inline-block;
-      min-width: 190px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      color: #173421;
-      text-align: center;
-      text-decoration: none;
-      background: linear-gradient(135deg, #ffe498, #e6bb54);
-      box-shadow: 0 9px 22px rgba(0, 0, 0, 0.24);
-      font-size: 13px;
-      font-weight: 900;
-      transition: transform 0.16s ease, filter 0.16s ease;
-    }
-
-    .test-recruitment a:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.04);
+      line-height: 1.75;
     }
 
     .overview {
@@ -570,13 +548,10 @@
         padding: 22px;
       }
 
-      .test-recruitment {
+      .development-focus {
         grid-template-columns: 1fr;
-        padding: 22px;
-      }
-
-      .test-recruitment a {
-        width: 100%;
+        gap: 10px;
+        margin-bottom: 36px;
       }
 
       .mine-card img {
@@ -644,12 +619,12 @@
 <header class="hero">
   <div class="hero-panel">
     <div class="hero-copy">
-      <p class="eyebrow">Development Roadmap</p>
+      <p class="eyebrow">Development Progress</p>
       <h1>Forest<br>Farm</h1>
       <p class="hero-subtitle">森で暮らし、育て、奥へ進む。</p>
       <p class="hero-description">
         牧場生活を中心に、採掘・探索・釣り・住人との暮らしをひとつの世界へ。
-        ここではネタバレを避けながら、開発中の様子を少しだけ公開します。
+        ネタバレを避けながら、形になってきたものと、いま作っているものを紹介します。
       </p>
       <div class="hero-status">
         <span class="status-dot" aria-hidden="true"></span>
@@ -668,27 +643,42 @@
     実際の開発順や内容は、調整によって前後することがあります。
   </p>
 
-  <section class="test-recruitment" aria-labelledby="test-title">
-    <div>
-      <p class="label">2027 JANUARY · CLOSED BETA RECRUITMENT</p>
-      <h2 id="test-title">クローズドβテスト参加者募集</h2>
-      <p>一般公開前の森を一緒に遊んでくれるテスターを、2027年1月から募集予定です。</p>
-    </div>
-    <a href="forestfarm-test.html">募集の案内へ</a>
-  </section>
-
   <section class="overview" aria-labelledby="overall-title">
     <div class="overall-number">
       <strong>47%</strong>
       <span>おおよその全体完成度</span>
     </div>
     <div>
-      <h2 id="overall-title">遊べる土台を、じっくり育成中</h2>
+      <h2 id="overall-title">全体の進捗：暮らしの土台をつなぐ段階</h2>
       <p>
         基本システムは少しずつ形になっています。現在は、それぞれを同じ世界の中で
         自然につなげる作業と、遊び心地の調整を進めています。
       </p>
       <progress class="progress-native" value="47" max="100" aria-label="全体完成度">47%</progress>
+    </div>
+  </section>
+
+  <section aria-labelledby="focus-title">
+    <div class="section-heading">
+      <span>DEVELOPMENT FOCUS</span>
+      <h2 id="focus-title">開発はいま、ここ</h2>
+    </div>
+    <div class="development-focus">
+      <article>
+        <p class="label">形になりつつある</p>
+        <h3>栽培・出荷の基本</h3>
+        <p>作物を育てて出荷し、お金を得る。毎日の暮らしを支える流れを組み立てています。</p>
+      </article>
+      <article>
+        <p class="label">制作・調整中</p>
+        <h3>採掘場と牧場</h3>
+        <p>採掘場は浅層から中層に向けて制作中。牧場では動物のお世話と、種類ごとの行動を調整しています。</p>
+      </article>
+      <article>
+        <p class="label">これから</p>
+        <h3>暮らしを広げる</h3>
+        <p>住人や家の設備を暮らしにつなげ、その先でバランスや複数人プレイ時の負荷を整えていきます。</p>
+      </article>
     </div>
   </section>
 
