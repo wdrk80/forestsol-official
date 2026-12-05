@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <title>ForestFarm クローズドβテスト参加者募集 | ForestSol</title>
 
-  <meta name="description" content="2026年11月開催予定、Minecraft MOD『ForestFarm』クローズドβテストの参加希望フォームです。">
+  <meta name="description" content="Minecraft MOD『ForestFarm』クローズドβテストの参加者は、2027年1月から募集予定です。">
   <meta name="keywords" content="ForestFarm, フォレストファーム, クローズドβテスト, CBT, Minecraft MOD, ForestSol, フォレストソル">
   <meta name="author" content="ForestSol / ウォルフィ">
 
   <meta property="og:title" content="ForestFarm クローズドβテスト参加者募集">
-  <meta property="og:description" content="2026年11月開催予定。森の暮らしを一緒に育ててくれるテスターを募集します。">
+  <meta property="og:description" content="ForestFarmのクローズドβ参加者は2027年1月から募集予定です。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://forestsol.jp/forestfarm-test.html">
   <meta property="og:image" content="https://forestsol.jp/images/forestfarm/cbt-header.webp">
@@ -18,7 +18,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ForestFarm クローズドβテスト参加者募集">
-  <meta name="twitter:description" content="2026年11月開催予定。森の暮らしを一緒に育ててくれるテスターを募集します。">
+  <meta name="twitter:description" content="ForestFarmのクローズドβ参加者は2027年1月から募集予定です。">
   <meta name="twitter:image" content="https://forestsol.jp/images/forestfarm/cbt-header.webp">
 
   <link rel="canonical" href="https://forestsol.jp/forestfarm-test.html">
@@ -1020,15 +1020,15 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">2026 NOVEMBER · CLOSED BETA TEST</p>
+      <p class="eyebrow">2027 JANUARY · CLOSED BETA RECRUITMENT</p>
       <h1>森の暮らしを、<br>一緒に育てよう。</h1>
       <p class="hero-lead">
         ForestFarm初のクローズドβテストへ。
         遊んで、見つけて、森のこれからを支えてくれる仲間を募集します。
       </p>
       <div class="hero-meta" aria-label="開催概要">
-        <span id="applicationStatusBadge" class="accepting">応募ページ公開中</span>
-        <span>2026年11月開催予定</span>
+        <span id="applicationStatusBadge">募集開始前</span>
+        <span>2027年1月から参加者募集予定</span>
         <span>Minecraft Java Edition</span>
         <span>少人数・選考制</span>
       </div>
@@ -1063,7 +1063,7 @@
       <article class="step">
         <span class="step-number">1</span>
         <h3>参加希望を送る</h3>
-        <p>下のフォームに、遊べる環境や参加できる時間を入力します。</p>
+        <p>受付開始後、下のフォームに遊べる環境や参加できる時間を入力します。</p>
       </article>
       <article class="step">
         <span class="step-number">2</span>
@@ -1072,7 +1072,7 @@
       </article>
       <article class="step">
         <span class="step-number">3</span>
-        <h3>11月、森へ出発</h3>
+        <h3>案内に沿ってテストに参加</h3>
         <p>案内に沿って準備し、テスト期間中に自由に遊んで報告します。</p>
       </article>
     </div>
@@ -1083,10 +1083,10 @@
       <div id="formHeading" class="form-heading">
         <p class="section-kicker">APPLICATION FORM</p>
         <h2 id="form-title">クローズドβテスト参加希望フォーム</h2>
-        <p>必須項目を入力したあと、送信前に内容を確認できます。</p>
+        <p id="applicationIntro">参加者募集は2027年1月からを予定しています。現在はまだ応募できません。</p>
       </div>
 
-      <form id="applicationForm" novalidate>
+      <form id="applicationForm" hidden novalidate>
         <div class="form-trap" aria-hidden="true">
           <label for="website">この欄は入力しないでください</label>
           <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -1289,7 +1289,7 @@
       <div class="side-copy">
         <h3>応募前に確認してね</h3>
         <ul>
-          <li>開催は2026年11月を予定しています。</li>
+          <li>参加者募集は2027年1月からの予定です。テストの開催日は別途ご案内します。</li>
           <li>詳しい日程は参加者へ個別に案内します。</li>
           <li>遊ぶだけでなく、簡単な感想や報告への協力が必要です。</li>
           <li>参加者数を絞るため、応募多数の場合は選考を行います。</li>
@@ -1325,6 +1325,7 @@
   (function() {
     "use strict";
 
+    var APPLICATIONS_OPEN = false;
     var APPLICATION_ENDPOINT = window.FORESTFARM_APPLICATION_ENDPOINT || "";
 
     var applicationLayout = document.getElementById("applicationLayout");
@@ -1343,9 +1344,13 @@
     var lastFocusedElement = null;
     var formStartedAt = Date.now();
 
-    applicationStatusBadge.textContent = APPLICATION_ENDPOINT
-      ? "応募受付中"
-      : "自動受付準備中";
+    if (!APPLICATIONS_OPEN || !APPLICATION_ENDPOINT) {
+      return;
+    }
+    form.hidden = false;
+    applicationStatusBadge.textContent = "応募受付中";
+    applicationStatusBadge.classList.add("accepting");
+    document.getElementById("applicationIntro").textContent = "必須項目を入力したあと、送信前に内容を確認できます。";
 
     var previewFields = [
       ["名前・活動名", "activityName"],
